@@ -1,22 +1,31 @@
 #include <Arduino.h>
 #include "secrets.h"
+
+#define FIRMWARE_VERSION "1.1.0"
 #include "OTA.h"
 
 void setup() {
   Serial.begin(115200);
   delay(100);
   Serial.println();
-  Serial.println(F("Starting NodeMCU OTA example"));
+  Serial.println(F("Starting ESP8266 NodeMCU OTA dashboard"));
+  Serial.printf("Firmware: %s\n", FIRMWARE_VERSION);
+  Serial.printf("Reset reason: %s\n", ESP.getResetReason().c_str());
 
-  if (!NodeMCUOTA::begin("NodeMCU", WIFI_SSID, WIFI_PASSWORD, OTA_PASSWORD)) {
-    Serial.println(F("OTA setup failed. Check secrets.h and restart."));
-  }
+  NodeMCUOTA::begin(DEVICE_NAME_PREFIX,
+                    FIRMWARE_VERSION,
+                    WIFI_SSID,
+                    WIFI_PASSWORD,
+                    OTA_PASSWORD,
+                    PROVISIONING_AP_PASSWORD,
+                    DASHBOARD_USER,
+                    DASHBOARD_PASSWORD);
 }
 
 void loop() {
-  // Service OTA frequently. Keep application work non-blocking.
+  // Must run frequently. Keep application work non-blocking for reliable OTA.
   NodeMCUOTA::handle();
 
-  // Add application code here. Avoid long blocking work or delays.
+  // Add application work here; avoid long delays and blocking loops.
   delay(1);
 }
