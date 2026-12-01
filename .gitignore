@@ -1,0 +1,5 @@
+# Local Wi-Fi and OTA credentials (copy secrets.h.example to secrets.h)
+ESP8266NodeMCU_OTA/secrets.h
+
+# Arduino CLI generated build output
+build/
